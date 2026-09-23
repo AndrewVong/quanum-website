@@ -51,8 +51,8 @@ All colors, spacing, and typography are defined as CSS variables at the top of `
 
 ```css
 :root {
-  --color-bg: #0b1220;      /* main background */
-  --color-accent: #7c9cbf;  /* muted blue accent, used for links and buttons */
+  --color-bg: #1a1512;      /* main background (sepia-brown) */
+  --color-accent: #6b8ca8;  /* steel-blue accent, used for links and buttons */
   --space-4: 2rem;          /* a spacing step used throughout the page */
   --fs-h1: clamp(2.25rem, 1.7rem + 2.4vw, 3.75rem); /* headline size */
 }
