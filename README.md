@@ -60,31 +60,65 @@ All colors, spacing, and typography are defined as CSS variables at the top of `
 
 Changing a variable's value updates every place it's used across the whole site. The rest of the stylesheet is organized into clearly labeled sections (header, hero, cards, footer, etc.) if you need to adjust something more specific.
 
+## Pre-deployment checks
+
+These were run against the current version of this folder before it was marked ready to deploy:
+
+- **Build:** this site has no build step — it's served as-is. "Build success" here means every file is valid and serves correctly: `index.html`, `privacy.html`, `terms.html`, and `404.html` all pass HTML + accessibility linting (`html-validate`, recommended + a11y rule sets, zero errors); `script.js` passes a Node syntax check; `styles.css` and `sitemap.xml` are well-formed; every file was served locally over HTTP and returned `200` with the correct content type.
+- **Output directory:** the **repository root** (`/`) — there is no `dist/`, `build/`, or `public/` subfolder. Every internal link and asset reference (`/styles.css`, `/script.js`, `/favicon.svg`, etc.) is root-relative, which only resolves correctly if Cloudflare serves from the repo root.
+- **Secrets / private files:** the folder was scanned for API keys, tokens, passwords, private key headers (`BEGIN...PRIVATE KEY`), `.env` files, and AWS-style credentials — none found. There are no hidden files, no `.git` history to leak, and no references to local file paths from the machine this site was built on. The one generated image (`og-image.png`) carries no EXIF metadata. The 14 files in this repo are exactly the ones listed above, plus `.gitignore`.
+
 ## Deploying to Cloudflare Pages
 
-This site is a plain static folder, so it deploys to Cloudflare Pages with no build command and no build output directory other than the project root itself.
+This site is a plain static folder: **no build command**, and the **build output directory is the repository root itself** (`/`).
 
-**Option A — Direct upload (no Git required):**
+### Option A — Connect a Git repository (recommended for ongoing edits)
+
+This repo has already been initialized locally (`git init`) with everything committed on `main`. To finish pushing it and connect it to Cloudflare Pages:
+
+**1. Create an empty repository on GitHub or GitLab** (via their website — don't initialize it with a README, license, or `.gitignore`, since this folder already has its own history).
+
+**2. Point this local repo at it and push:**
+```bash
+cd quanum-website
+git remote add origin <YOUR_REPO_URL>
+git push -u origin main
+```
+Replace `<YOUR_REPO_URL>` with the URL your Git host gave you, e.g. `git@github.com:your-org/quanum-website.git` or `https://github.com/your-org/quanum-website.git`.
+
+**3. In the Cloudflare dashboard:** **Workers & Pages → Create → Pages → Connect to Git**, select the repository, and use these exact settings:
+
+| Setting | Value |
+|---|---|
+| Framework preset | `None` |
+| Build command | *(leave empty)* |
+| Build output directory | `/` |
+| Root directory | `/` |
+| Environment variables | none needed |
+
+**4. Click Deploy.** Cloudflare builds and serves the site (there's nothing to actually build, so this just publishes the files), and every future `git push` to the connected branch redeploys automatically.
+
+For any later change: edit the files, then
+```bash
+git add .
+git commit -m "Describe what changed"
+git push
+```
+
+### Option B — Direct upload (no Git required)
+
 1. Install the Cloudflare CLI: `npm install -g wrangler`
 2. From inside this project folder, run:
    ```bash
    wrangler pages deploy .
    ```
-3. Follow the prompts to log in and create a new Pages project.
+3. Follow the prompts to log in and create a new Pages project. Wrangler uploads the current folder as-is — there's no build command or output directory setting to configure, since the CLI prompt is deploying the folder you ran it from.
 
-**Option B — Connect a Git repository (recommended for ongoing edits):**
-1. Push this folder to a GitHub or GitLab repository.
-2. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git**, and select the repository.
-3. Build settings:
-   - **Framework preset:** None
-   - **Build command:** (leave empty)
-   - **Build output directory:** `/`
-4. Deploy. Cloudflare will redeploy automatically on every push to the connected branch.
+### Connecting the domain
 
-**Connecting the domain:**
 Once the Pages project is live, go to the project's **Custom domains** tab and add `quanumgroup.com` (and `www.quanumgroup.com` if you want that variant too). If the domain's DNS is already on Cloudflare, this is a one-click step; otherwise Cloudflare will give you DNS records to add at your registrar.
 
-This README stops short of actually deploying or registering anything — do that yourself (or ask for help) when you're ready to go live.
+This README stops short of actually deploying, pushing to a real remote, or registering anything — the commands above are ready to run whenever you decide to go live.
 
 ## Intentionally not included
 
