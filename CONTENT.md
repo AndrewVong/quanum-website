@@ -74,7 +74,7 @@ Every piece of user-facing text on the site, listed by section. Each entry names
 |---|---|
 | Company name | `Quanum LLC` |
 | Location | `Los Angeles, California` |
-| Copyright line | `© [current year, filled in automatically by script.js] Quanum LLC. All rights reserved.` |
+| Copyright line | `© 2021–[current year, end year filled in automatically by script.js] Quanum LLC. All rights reserved.` |
 | Legal links | `Privacy`, `Terms` |
 
 The footer links just read "Privacy" and "Terms" — the placeholder notice lives on the destination pages themselves (see below), so the footer doesn't need to say it twice.

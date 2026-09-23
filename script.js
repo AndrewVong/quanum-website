@@ -62,6 +62,8 @@
   }
 
   /* ---- Footer year ---- */
+  /* Footer reads "© 2021–<current year>". 2021 is fixed in the HTML;
+     this only keeps the end year current. */
   var yearEl = document.getElementById('year');
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
