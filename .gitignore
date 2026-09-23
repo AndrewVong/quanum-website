@@ -1,0 +1,22 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Secrets / environment files — this site doesn't use any today, but these
+# are ignored defensively in case build tooling or scripts are added later.
+.env
+.env.*
+*.pem
+*.key
+
+# Dependencies, if any local tooling gets added later
+node_modules/
+
+# Local-only validation config used during development
+.htmlvalidate.json

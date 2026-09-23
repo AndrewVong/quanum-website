@@ -1,0 +1,16 @@
+# Cloudflare Pages reads this file automatically and applies these headers
+# to every response. No build step required.
+#
+# The site loads nothing from third-party origins (no fonts, scripts, or
+# analytics), so the Content-Security-Policy below can be strict without
+# breaking anything. It was tested against every page, including the
+# JSON-LD structured data block on index.html, before being added here.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), interest-cohort=()
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
