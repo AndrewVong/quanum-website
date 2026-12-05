@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#1a1512">
 <link rel="canonical" href="https://quanumgroup.com/apply.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<noscript><style>.site-nav{display:flex!important}.menu-toggle{display:none!important}</style></noscript>
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -17,12 +18,29 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a href="/" class="logo">QUANUM</a>
-    <nav class="site-nav site-nav--always" aria-label="Primary">
+
+    <nav class="site-nav" aria-label="Primary">
       <ul>
         <li><a href="/">Home</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#focus">Focus</a></li>
+        <li><a href="/#contact">Contact</a></li>
       </ul>
     </nav>
+
+    <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+      <span class="menu-icon" aria-hidden="true"></span>
+    </button>
   </div>
+
+  <nav id="mobileNav" class="mobile-nav" aria-label="Mobile" hidden>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#focus">Focus</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+  </nav>
 </header>
 
 <main id="main">

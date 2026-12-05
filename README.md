@@ -63,7 +63,7 @@ Changing a variable's value updates every place it's used across the whole site.
 
 ## The apply page
 
-`apply.html` is a quiet, unlisted page (not linked from the header or footer nav, and marked `noindex` so search engines won't surface it — reachable only by the direct URL `/apply.html`) where a visitor can submit their name, email, and a resume for future consideration. It's styled to match the rest of the site and passes the same HTML/accessibility checks, but **nothing is actually sent anywhere yet**:
+`apply.html` is linked from the main nav as "Get Involved" (desktop and mobile, on every page), where a visitor can submit their name, email, and a resume for future consideration. It's still marked `noindex`, so search engines won't surface it independently even though it's reachable by clicking through the site — remove that meta tag in its `<head>` if you'd rather it be indexed too. It's styled to match the rest of the site and passes the same HTML/accessibility checks, but **nothing is actually sent anywhere yet**:
 
 - The CSP in `_headers` already has `form-action 'none'`, which blocks any real form submission outright — a deliberate safety net.
 - `script.js` intercepts the Submit button, stops the browser's default action, and shows a visible message telling the visitor nothing was sent and to email `hello@quanumgroup.com` directly instead. That same message is also shown in the page's body copy above the form.

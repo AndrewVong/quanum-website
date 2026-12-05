@@ -18,7 +18,7 @@ Every piece of user-facing text on the site, listed by section. Each entry names
 | Item | Current value |
 |---|---|
 | Logo text | `QUANUM` |
-| Nav links | `About`, `Focus`, `Contact` (appear twice — desktop nav and mobile nav) |
+| Nav links | `About`, `Focus`, `Get Involved`, `Contact` (appear twice — desktop nav and mobile nav). `Get Involved` links to `/apply.html`; the rest are same-page anchors. |
 
 ## Hero (`index.html`, `.hero` section)
 
@@ -70,7 +70,7 @@ Every piece of user-facing text on the site, listed by section. Each entry names
 
 ## Apply page (`apply.html`)
 
-This page is unlisted (not linked from the nav) and marked `noindex`. Its form doesn't submit anywhere yet — see the README's "The apply page" section.
+This page is linked from the main nav as "Get Involved" (desktop and mobile, on every page) but still marked `noindex`, so search engines won't surface it independently — it's reachable by navigating the site, just not indexed. Its form doesn't submit anywhere yet — see the README's "The apply page" section. Its own header has the same full nav as the homepage (Home/About/Focus/Contact, since About/Focus/Contact are sections on the homepage, not separate pages).
 
 | Item | Current value |
 |---|---|
