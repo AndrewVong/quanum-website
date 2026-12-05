@@ -1,8 +1,10 @@
 /*
  * Quanum LLC — minimal site JavaScript.
- * Two small, self-contained behaviors:
+ * Three small, self-contained behaviors:
  *   1. Mobile menu open/close (keyboard accessible).
  *   2. Footer copyright year kept current automatically.
+ *   3. Apply-page form: holds the submission client-side until a real
+ *      backend is wired up (see apply.html and README.md).
  * No analytics, tracking, or third-party code.
  */
 (function () {
@@ -67,5 +69,23 @@
   var yearEl = document.getElementById('year');
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  /* ---- Apply-page form ---- */
+  /* No backend is connected yet (see README.md), so this only prevents
+     the browser's default submit (which would just reload the page)
+     and tells the visitor plainly that nothing was actually sent. */
+  var applyForm = document.getElementById('applyForm');
+  var formStatus = document.getElementById('formStatus');
+
+  if (applyForm && formStatus) {
+    applyForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      formStatus.hidden = false;
+      formStatus.textContent =
+        'This form is not yet connected to a review process, so nothing was sent. ' +
+        'Please email hello@quanumgroup.com directly in the meantime with your information and resume attached.';
+      formStatus.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
   }
 })();

@@ -1,16 +1,17 @@
 # Quanum LLC — Website
 
-A simple, static one-page website for Quanum LLC (quanumgroup.com). Plain HTML, CSS, and a small amount of vanilla JavaScript — no build step, no framework, no database, no forms, no analytics.
+A simple, static website for Quanum LLC (quanumgroup.com). Plain HTML, CSS, and a small amount of vanilla JavaScript — no build step, no framework, no database, no analytics. The homepage has no working contact form (just a `mailto:` link); the one real form on the site (`apply.html`) is front-end only until a backend is connected — see "The apply page" below.
 
 ## Files
 
 ```
 index.html      Home page — header, hero, about, focus, approach, contact, footer
+apply.html      "Introduce yourself" page — basic info + resume form (not yet wired to a backend)
 privacy.html    Placeholder privacy policy page
 terms.html      Placeholder terms of use page
 404.html        Branded "page not found" page (Cloudflare Pages serves this automatically)
 styles.css      All styling, organized with CSS variables at the top
-script.js       Mobile menu behavior + footer year (no tracking, no third-party code)
+script.js       Mobile menu behavior, footer year, and the apply-form submit handler
 favicon.svg     Simple "Q" monogram favicon
 og-image.png    Social share preview image (1200x630), same design language as the site
 robots.txt      Search engine crawl rules
@@ -60,13 +61,36 @@ All colors, spacing, and typography are defined as CSS variables at the top of `
 
 Changing a variable's value updates every place it's used across the whole site. The rest of the stylesheet is organized into clearly labeled sections (header, hero, cards, footer, etc.) if you need to adjust something more specific.
 
+## The apply page
+
+`apply.html` is a quiet, unlisted page (not linked from the header or footer nav, and marked `noindex` so search engines won't surface it — reachable only by the direct URL `/apply.html`) where a visitor can submit their name, email, and a resume for future consideration. It's styled to match the rest of the site and passes the same HTML/accessibility checks, but **nothing is actually sent anywhere yet**:
+
+- The CSP in `_headers` already has `form-action 'none'`, which blocks any real form submission outright — a deliberate safety net.
+- `script.js` intercepts the Submit button, stops the browser's default action, and shows a visible message telling the visitor nothing was sent and to email `hello@quanumgroup.com` directly instead. That same message is also shown in the page's body copy above the form.
+
+It also already has two pieces of security built in ahead of time, so they aren't forgotten later:
+- **A required consent checkbox** above Submit, with its own short disclosure and a link to the privacy policy. (That policy is still the placeholder in `privacy.html` — write real language there, covering what's collected, why, how long it's kept, and how someone can ask for deletion, before this page actually starts collecting submissions.)
+- **A honeypot field** (`companyWebsite`) — hidden from visitors and screen readers via the `.form-honeypot` CSS class, and left out of the tab order. Real visitors never see or fill it; spam bots often do. It doesn't do anything by itself yet (nothing is submitted anywhere), but once a backend exists, that backend should reject any submission where this field is non-empty.
+
+When you're ready to make it live, you have three common options:
+1. **A third-party form backend** (e.g. Formspree or similar) — sign up, point the form at the endpoint they give you, and it emails each submission (resume attached) to an address you choose. No code to write.
+2. **A Cloudflare Pages Function** — add a small serverless function to this repo that receives the submission and forwards or stores it. More setup, but keeps everything on Cloudflare.
+3. **Keep it mailto-only** — drop the file input and upload-handling entirely and just point visitors to an email address, closest to how the homepage's own Contact section already works.
+
+Whichever you choose, you'll need to: give the `<form>` a real `action`/`method`, remove or adjust the `script.js` intercept so a real submission can go through, and loosen `form-action` in `_headers` to allow that one destination (e.g. `form-action 'self' https://your-form-endpoint.example`). At the same time, also close out the rest of the security checklist, since none of it works automatically just by picking a backend:
+- **Re-validate everything server-side.** The `accept=".pdf,.doc,.docx"` attribute and the 10MB hint are UI-only — a bot can POST straight to the endpoint and ignore both. Whatever backend you choose needs to check file type (not just by extension — check the actual file content/MIME type) and size itself, and reject the honeypot case above.
+- **Add a Cloudflare Turnstile challenge** to cut down on bot spam. It plugs into Cloudflare Pages natively and doesn't carry Google reCAPTCHA's tracking.
+- **Rate-limit submissions per IP** — either via a Cloudflare WAF rate-limiting rule, or whatever your chosen form backend offers.
+- **Never render the uploaded resume inline** wherever it ends up (email client, storage bucket, admin tool) — always treat it as a download, never auto-opened or previewed.
+- **Lock down wherever submissions land** — if that's the `hello@quanumgroup.com` inbox, make sure 2FA is on for the account behind it.
+
 ## Pre-deployment checks
 
 These were run against the current version of this folder before it was marked ready to deploy:
 
-- **Build:** this site has no build step — it's served as-is. "Build success" here means every file is valid and serves correctly: `index.html`, `privacy.html`, `terms.html`, and `404.html` all pass HTML + accessibility linting (`html-validate`, recommended + a11y rule sets, zero errors); `script.js` passes a Node syntax check; `styles.css` and `sitemap.xml` are well-formed; every file was served locally over HTTP and returned `200` with the correct content type.
+- **Build:** this site has no build step — it's served as-is. "Build success" here means every file is valid and serves correctly: `index.html`, `apply.html`, `privacy.html`, `terms.html`, and `404.html` all pass HTML + accessibility linting (`html-validate`, recommended + a11y rule sets, zero errors); `script.js` passes a Node syntax check; `styles.css` and `sitemap.xml` are well-formed; every file was served locally over HTTP and returned `200` with the correct content type.
 - **Output directory:** the **repository root** (`/`) — there is no `dist/`, `build/`, or `public/` subfolder. Every internal link and asset reference (`/styles.css`, `/script.js`, `/favicon.svg`, etc.) is root-relative, which only resolves correctly if Cloudflare serves from the repo root.
-- **Secrets / private files:** the folder was scanned for API keys, tokens, passwords, private key headers (`BEGIN...PRIVATE KEY`), `.env` files, and AWS-style credentials — none found. There are no hidden files, no `.git` history to leak, and no references to local file paths from the machine this site was built on. The one generated image (`og-image.png`) carries no EXIF metadata. The 14 files in this repo are exactly the ones listed above, plus `.gitignore`.
+- **Secrets / private files:** the folder was scanned for API keys, tokens, passwords, private key headers (`BEGIN...PRIVATE KEY`), `.env` files, and AWS-style credentials — none found. There are no hidden files, no `.git` history to leak, and no references to local file paths from the machine this site was built on. The one generated image (`og-image.png`) carries no EXIF metadata. The 15 files in this repo are exactly the ones listed above, plus `.gitignore`.
 
 ## Deploying to Cloudflare Pages
 
@@ -122,7 +146,7 @@ This README stops short of actually deploying, pushing to a real remote, or regi
 
 ## Intentionally not included
 
-Per the project brief, this site does not include: a database, a login system, a CMS, a payment system, analytics/tracking scripts, or a working contact form (the "Contact" section is a `mailto:` link only). It also doesn't reference any subsidiaries, clients, employees, offices, revenue figures, awards, or company history that weren't provided — the copy sticks to what's known to be true about Quanum LLC today.
+Per the project brief, this site does not include: a database, a login system, a CMS, a payment system, or analytics/tracking scripts. The homepage's "Contact" section is a `mailto:` link only, and `apply.html`'s form doesn't yet submit anywhere (see "The apply page" above). The site also doesn't reference any subsidiaries, clients, employees, offices, revenue figures, awards, or company history that weren't provided — the copy sticks to what's known to be true about Quanum LLC today.
 
 ## Security headers
 
@@ -134,3 +158,4 @@ A few things to revisit before launch:
 - `privacy.html` and `terms.html` are clearly marked placeholders — replace them with real policies before relying on them legally.
 - `robots.txt`, `sitemap.xml`, and the Open Graph/canonical URLs in each page's `<head>` all assume the site is live at `https://quanumgroup.com/`; update them if the final domain differs.
 - `og-image.png` was generated to match the site's own design language (not a stock photo or invented branding) — swap it for a different image if you'd prefer, keeping it at 1200×630 for best compatibility with link previews.
+- `apply.html` doesn't actually deliver submissions anywhere yet — see "The apply page" above before announcing or linking to it.

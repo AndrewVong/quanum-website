@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduce Yourself | Quanum LLC</title>
+<meta name="description" content="Share some basic information and a resume with Quanum LLC for future consideration.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#1a1512">
+<link rel="canonical" href="https://quanumgroup.com/apply.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo">QUANUM</a>
+    <nav class="site-nav site-nav--always" aria-label="Primary">
+      <ul>
+        <li><a href="/">Home</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="about">
+    <div class="wrap wrap-narrow">
+      <p class="eyebrow">Get involved</p>
+      <h1>Introduce yourself</h1>
+      <div class="title-rule" aria-hidden="true"></div>
+      <p>Quanum occasionally connects with people whose background fits its areas of interest &mdash; technology, security, trade, and other focused areas. If you'd like to be considered for future opportunities, share some basic information and a resume below.</p>
+
+      <p class="form-notice">This form is not yet connected to a review process &mdash; submissions aren't being received automatically. If you'd like to reach Quanum directly in the meantime, email <a href="mailto:hello@quanumgroup.com">hello@quanumgroup.com</a> with your information and resume attached.</p>
+
+      <form id="applyForm" novalidate>
+        <!-- Honeypot: left empty by real visitors. Hidden from screen readers and
+             keyboard tab order, so it costs sighted/AT users nothing. Any future
+             backend should silently reject submissions where this is non-empty. -->
+        <div class="form-honeypot" aria-hidden="true">
+          <label for="companyWebsite">Company website</label>
+          <input type="text" id="companyWebsite" name="companyWebsite" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fullName">Full name <span class="required" aria-hidden="true">*</span></label>
+          <input class="form-input" type="text" id="fullName" name="fullName" autocomplete="name" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email <span class="required" aria-hidden="true">*</span></label>
+          <input class="form-input" type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="phone">Phone (optional)</label>
+          <input class="form-input" type="tel" id="phone" name="phone" autocomplete="tel">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="areaOfInterest">Area of interest (optional)</label>
+          <select class="form-input" id="areaOfInterest" name="areaOfInterest">
+            <option value="">Select one&hellip;</option>
+            <option value="technology">Technology</option>
+            <option value="security">Security</option>
+            <option value="trade">Trade</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="message">Anything else you'd like to share (optional)</label>
+          <textarea class="form-input form-textarea" id="message" name="message" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="resume">Resume <span class="required" aria-hidden="true">*</span></label>
+          <input class="form-input" type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+          <p class="form-hint">PDF or Word document, up to 10MB.</p>
+        </div>
+
+        <div class="form-group form-checkbox-group">
+          <label class="form-checkbox-label">
+            <input type="checkbox" id="consent" name="consent" required>
+            <span>I agree that Quanum may use this information, including my resume, to evaluate potential opportunities, and may retain it for that purpose. See the <a href="/privacy.html">privacy policy</a>. <span class="required" aria-hidden="true">*</span></span>
+          </label>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Submit</button>
+
+        <p class="form-footnote">Information submitted here would be used only to evaluate interest in potential opportunities with Quanum. See the <a href="/privacy.html">privacy policy</a> for more.</p>
+
+        <p class="form-status" id="formStatus" role="status" aria-live="polite" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <p class="footer-name">Quanum LLC</p>
+      <p class="footer-location">Los Angeles, California</p>
+      <p class="footer-copyright">&copy; 2021–<span id="year">2026</span> Quanum LLC. All rights reserved.</p>
+    </div>
+    <nav aria-label="Legal">
+      <ul class="footer-links">
+        <li><a href="/privacy.html">Privacy</a></li>
+        <li><a href="/terms.html">Terms</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script src="/script.js" defer></script>
+</body>
+</html>

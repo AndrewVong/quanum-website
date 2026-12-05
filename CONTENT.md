@@ -7,10 +7,10 @@ Every piece of user-facing text on the site, listed by section. Each entry names
 | Item | Current value |
 |---|---|
 | Page title | `Quanum LLC \| Building Useful Ventures for the Long Term` |
-| Meta description | `Quanum LLC is a Los Angeles-based parent company developing independent ventures, with current interest in technology, security, and trade.` |
+| Meta description | `Quanum LLC is an independent parent company exploring and developing focused opportunities across technology, security, trade, and other areas.` |
 | Open Graph / Twitter title / description | Same as above, duplicated for social sharing previews |
 | Open Graph / Twitter image | `og-image.png` (1200×630, generated in the site's own colors and type — not a stock photo) |
-| JSON-LD organization description | `Quanum LLC is a parent and umbrella company based in Los Angeles, California, developing independent ventures, with current interest in technology, security, trade, and other focused areas.` |
+| JSON-LD organization description | `Quanum LLC is an independent parent and umbrella company based in Los Angeles, California, exploring and developing focused opportunities across technology, security, trade, and other areas.` |
 | Contact email (used in JSON-LD, footer link, contact section) | `hello@quanumgroup.com` |
 
 ## Header (`index.html`)
@@ -25,7 +25,7 @@ Every piece of user-facing text on the site, listed by section. Each entry names
 | Item | Current value |
 |---|---|
 | Headline (H1) | `Building useful ventures for the long term.` |
-| Supporting text | `Quanum LLC is a parent company developing independent businesses, with current interest in technology, security, trade, and other focused areas.` |
+| Supporting text | `Quanum LLC is an independent parent company exploring and developing focused opportunities across technology, security, trade, and other areas.` |
 | Primary button | `Contact Quanum` (links to the Contact section) |
 | Secondary link | `Learn more` (links to the About section) |
 
@@ -34,10 +34,10 @@ Every piece of user-facing text on the site, listed by section. Each entry names
 | Item | Current value |
 |---|---|
 | Eyebrow label | `About` |
-| Heading (H2) | `An umbrella for independent ventures` |
-| Paragraph 1 | `Quanum LLC is a parent and umbrella company based in Los Angeles, California. It exists to create, develop, operate, and support a range of independent businesses over time.` |
-| Paragraph 2 | `Rather than operating as a single company built around one product or service, Quanum functions as a structure. It provides the ownership, resources, and oversight that allow separate ventures to be built, tested, and run on their own terms.` |
-| Paragraph 3 | `Quanum is deliberate about what it takes on. Ventures are developed carefully rather than launched for the sake of growth, and each one is expected to stand on its own.` |
+| Heading (H2) | `A foundation for practical ventures` |
+| Paragraph 1 | `Quanum LLC is a parent and umbrella company based in Los Angeles, California. It exists to provide a foundation for developing practical businesses and projects over time.` |
+| Paragraph 2 | `Each opportunity is evaluated on its own merits, with attention to usefulness, responsible execution, and long-term potential. Rather than operating around a single product or market, Quanum functions as a structure — one built to support independent ventures as they take shape.` |
+| Paragraph 3 | `Quanum is deliberate about what it takes on. This is early-stage work, approached with patience: each venture is expected to prove itself on its own terms before it grows.` |
 
 ## Focus (`index.html`, `#focus` section)
 
@@ -45,30 +45,46 @@ Every piece of user-facing text on the site, listed by section. Each entry names
 |---|---|
 | Eyebrow label | `Focus` |
 | Heading (H2) | `Areas of interest` |
-| Intro sentence | `Quanum is developing interest in the following areas. These are not established divisions, products, or services — they represent where attention is currently directed.` |
-| Card 1 title / body | `Technology` — `Exploring technology-driven ventures where a small, independent team can move deliberately.` |
-| Card 2 title / body | `Security` — `Developing interest in cybersecurity, with attention to practical, well-run approaches to protecting systems and information.` |
-| Card 3 title / body | `Trade and opportunities` — `Evaluating trade-related and other opportunities as they arise, with a preference for ventures that are sound, focused, and built to last.` |
+| Intro sentence | `Quanum is developing interest in the following areas. These are not established divisions or current service offerings — they represent where attention is currently focused.` |
+| Card 1 title / body | `Technology` — `Exploring tools and services that make complex work simpler.` |
+| Card 2 title / body | `Security` — `Developing practical ways to help organizations operate more securely.` |
+| Card 3 title / body | `Trade` — `Considering opportunities that connect useful products, businesses, and markets.` |
 
 ## Approach (`index.html`, `.approach` section)
 
 | Item | Current value |
 |---|---|
 | Eyebrow label | `Approach` |
-| Principle 1 title / body | `Practical by design` — `Decisions are grounded in what works, not in what is fashionable.` |
-| Principle 2 title / body | `Independent by nature` — `Each venture is built to operate, and to be judged, on its own merits.` |
-| Principle 3 title / body | `Built for the long term` — `Quanum favors patience and durability over speed or expansion for its own sake.` |
+| Principle 1 title / body | `Start with the problem` — `Good ventures begin with a clear understanding of what people need.` |
+| Principle 2 title / body | `Build carefully` — `Practical progress matters more than unnecessary complexity.` |
+| Principle 3 title / body | `Grow with purpose` — `Long-term value matters more than short-term attention.` |
 
 ## Contact (`index.html`, `#contact` section)
 
 | Item | Current value |
 |---|---|
 | Eyebrow label | `Contact` |
-| Heading (H2) | `Get in touch` |
-| Invitation sentence | `Quanum welcomes serious inquiries related to business, partnership, and opportunity.` |
+| Heading (H2) | `Have an opportunity worth discussing?` |
+| Invitation sentence | `Quanum welcomes thoughtful conversations about potential ventures, partnerships, and practical ideas.` |
 | Email button | `hello@quanumgroup.com` (mailto link) |
 
-## Footer (`index.html`, `privacy.html`, `terms.html`, `404.html` — identical in all four)
+## Apply page (`apply.html`)
+
+This page is unlisted (not linked from the nav) and marked `noindex`. Its form doesn't submit anywhere yet — see the README's "The apply page" section.
+
+| Item | Current value |
+|---|---|
+| Eyebrow label | `Get involved` |
+| Heading (H1) | `Introduce yourself` |
+| Intro sentence | `Quanum occasionally connects with people whose background fits its areas of interest — technology, security, trade, and other focused areas. If you'd like to be considered for future opportunities, share some basic information and a resume below.` |
+| Not-yet-connected notice | `This form is not yet connected to a review process — submissions aren't being received automatically. If you'd like to reach Quanum directly in the meantime, email hello@quanumgroup.com with your information and resume attached.` |
+| Form fields | Full name (required), Email (required), Phone (optional), Area of interest (optional — Technology/Security/Trade/Other, matching the homepage Focus section), a free-text note (optional), Resume upload (required, PDF/Word, 10MB hinted), a consent checkbox (required) |
+| Consent checkbox | `I agree that Quanum may use this information, including my resume, to evaluate potential opportunities, and may retain it for that purpose. See the privacy policy.` |
+| Footnote under the form | `Information submitted here would be used only to evaluate interest in potential opportunities with Quanum. See the privacy policy for more.` |
+| Honeypot field (`companyWebsite`) | Not real content — a hidden decoy field for spam bots, invisible to visitors and screen readers. Leave it in place; don't delete it as "unused." |
+| Submit-time message (shown by `script.js` instead of actually sending anything) | `This form is not yet connected to a review process, so nothing was sent. Please email hello@quanumgroup.com directly in the meantime with your information and resume attached.` |
+
+## Footer (`index.html`, `apply.html`, `privacy.html`, `terms.html`, `404.html` — identical in all five)
 
 | Item | Current value |
 |---|---|
